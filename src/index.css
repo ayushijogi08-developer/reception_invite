@@ -1,0 +1,20 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+html { scroll-snap-type: y mandatory; }
+body { background: radial-gradient(circle at 50% 30%, #fbeee6, #efcfc6); color: #5B4038; font-family: 'Cormorant Garamond', 'Tiro Devanagari Marathi', serif; font-weight: 600; }
+.gold { background: linear-gradient(110deg,#9a7429,#c9a24b 35%,#f3dc97 50%,#b8913f 65%,#9a7429); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: gold 5s linear infinite; }
+@keyframes gold { from { background-position: 120% 0 } to { background-position: -130% 0 } }
+.door { background: radial-gradient(circle, #fff9f1, #f6d5cd); }
+.sway { animation: sway 6s ease-in-out infinite alternate; }
+@keyframes sway { from { translate: 0 -4px; } to { translate: 0 6px; } }
+.petal { position: absolute; top: -20px; width: 12px; height: 16px; border-radius: 100% 0 100% 0; background: #e9a0a8; opacity: .75; animation: fall linear infinite; }
+@keyframes fall { to { transform: translate(60px, 110vh) rotate(540deg) rotateY(360deg); } }
+.beat { animation: beat 1.8s ease-in-out infinite; }
+@keyframes beat { 50% { transform: scale(1.05); } }
+.shine::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, #ffffff88 50%, transparent 65%); animation: shine 3.5s infinite; pointer-events: none; }
+@keyframes shine { 0%,40% { transform: translateX(-120%) } 100% { transform: translateX(120%) } }
+@media (prefers-reduced-motion: reduce) { *, *::after { animation: none !important; } }
+.fx-float { animation: fx-float 5s ease-in-out infinite alternate; }
+@keyframes fx-float { from { transform: translateY(-4px); } to { transform: translateY(6px); } }
+.soft-glow { text-shadow: 0 0 14px #FFF9F1, 0 0 6px #FFF9F1; }
+.seal-ring { position: absolute; width: 12rem; height: 12rem; border-radius: 50%; border: 1px solid #B8913F; opacity: 0; animation: seal-ring 2.6s ease-out infinite; }
+@keyframes seal-ring { from { transform: scale(1); opacity: .7; } to { transform: scale(1.7); opacity: 0; } }
