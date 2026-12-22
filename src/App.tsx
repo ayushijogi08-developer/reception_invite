@@ -11,7 +11,7 @@ function Section({ art, children, bare = false }: { art: string; children: React
   return (
     <section className={`relative flex h-[100svh] snap-start flex-col items-center overflow-hidden text-center ${bare ? '' : 'justify-center px-10 py-14'}`}>
       <Art name={art} className="inset-0 h-full w-full object-cover" />
-      <motion.div {...rise} className={bare ? 'relative flex h-full w-full flex-col items-center px-6 pb-[5svh] pt-[20svh]' : 'relative flex w-full flex-col items-center'}>{children}</motion.div>
+      <motion.div {...rise} className={bare ? 'relative flex h-full w-full flex-col items-center px-6 pb-[9svh] pt-[13svh]' : 'relative flex w-full flex-col items-center'}>{children}</motion.div>
     </section>
   );
 }
@@ -23,7 +23,7 @@ function Logo({ mono }: { mono: string }) {
   const [ok, setOk] = useState(true);
   return (
     <motion.div animate={{ scale: [1, 1.03, 1] }} transition={{ repeat: Infinity, duration: 4 }}
-      className={`relative flex h-[19svh] w-[19svh] items-center justify-center ${ok ? '' : 'rounded-full border-4 border-double border-gold bg-ivory shadow-lg'}`}>
+      className={`relative flex h-[23svh] w-[23svh] items-center justify-center ${ok ? '' : 'rounded-full border-4 border-double border-gold bg-ivory shadow-lg'}`}>
       {ok ? <img src="/art/logo-wreath.webp" alt={mono} onError={() => setOk(false)} className="absolute inset-0 h-full w-full object-contain drop-shadow-lg" />
         : <span className="gold font-script text-[min(7vw,3.3svh)] leading-none">{mono}</span>}
     </motion.div>
@@ -34,6 +34,7 @@ export default function App() {
   const [lang, setLang] = useState<'en' | 'mr'>('en');
   const [open, setOpen] = useState(false);
   const [gone, setGone] = useState(false);
+  const [shown, setShown] = useState(false);
   const [muted, setMuted] = useState(false);
   const [burst, setBurst] = useState(false);
   const [now, setNow] = useState(Date.now());
@@ -51,7 +52,7 @@ export default function App() {
   useEffect(() => { document.body.style.overflow = gone ? '' : 'hidden'; }, [gone]);
   const s = Math.max(0, Math.floor((+new Date(DATE) - now) / 1000));
   const count = [Math.floor(s / 86400), Math.floor(s / 3600) % 24, Math.floor(s / 60) % 60, s % 60];
-  const start = () => { window.scrollTo(0, 0); setOpen(true); void audio.current?.play().catch(() => { }); setTimeout(() => setGone(true), 2200); };
+  const start = () => { window.scrollTo(0, 0); setOpen(true); void audio.current?.play().catch(() => { }); setTimeout(() => setShown(true), 1000); setTimeout(() => setGone(true), 3400); };
   const monogram = `${t.groom.charAt(0)} & ${t.bride.charAt(0)}`;
 
   return (
@@ -62,9 +63,9 @@ export default function App() {
       {open && <Petals />}
 
       {!gone && (
-        <button onClick={start} disabled={open} className="fixed inset-0 z-40 mx-auto max-w-[430px] [perspective:1400px]">
+        <button onClick={start} disabled={open} className={`fixed inset-0 z-40 mx-auto max-w-[430px] transition-opacity duration-[1300ms] [perspective:1400px] ${open ? 'opacity-0 delay-[1800ms]' : ''}`}>
           {(['left', 'right'] as const).map((side) => (
-            <motion.div key={side} animate={{ rotateY: open ? (side === 'left' ? -105 : 105) : 0 }} transition={{ duration: 2, ease: [0.7, 0, 0.3, 1] }}
+            <motion.div key={side} animate={{ rotateY: open ? (side === 'left' ? -105 : 105) : 0 }} transition={{ duration: 2.6, ease: [0.65, 0, 0.35, 1] }}
               style={{ transformOrigin: side }} className={`door absolute inset-y-0 w-1/2 overflow-hidden ${side === 'left' ? 'left-0 border-r-4' : 'right-0 border-l-4'} border-gold`}>
               <Art name="door-left" className={`inset-0 h-full w-full object-cover ${side === 'right' ? '-scale-x-100' : ''}`} />
             </motion.div>
@@ -86,16 +87,16 @@ export default function App() {
 
       <main key={lang} className="mx-auto max-w-[430px] overflow-x-clip bg-gradient-to-b from-ivory via-blush/50 to-ivory shadow-[0_0_80px_rgba(122,46,69,0.25)]">
         <Section art="bg-hero" bare>
-          {gone && (
+          {shown && (
             <>
-              <motion.div {...fx(0)} className="-mt-[2svh]"><Logo mono={monogram} /></motion.div>
-              <motion.p {...fx(1)} className="mt-[1.5svh] font-head text-xs uppercase tracking-[0.35em] text-plum">{t.kicker}</motion.p>
+              <motion.div {...fx(0)}><Logo mono={monogram} /></motion.div>
+              <motion.p {...fx(1)} className="mt-[1svh] font-head text-xs uppercase tracking-[0.35em] text-plum">{t.kicker}</motion.p>
               <motion.p {...fx(2)} className="gold mt-1 font-script text-[min(15vw,6.8svh)] leading-[1.2]">{t.groom}</motion.p>
               <motion.p {...fx(3)} className="font-script text-2xl leading-none text-rose">&amp;</motion.p>
               <motion.p {...fx(4)} className="gold font-script text-[min(15vw,6.8svh)] leading-[1.2]">{t.bride}</motion.p>
-              <motion.p {...fx(5)} style={{ textShadow: '0 0 14px #FFF9F1, 0 0 6px #FFF9F1' }} className="mt-[1.5svh] max-w-[13.5rem] text-base leading-snug text-cocoa">{t.invite}</motion.p>
+              <motion.p {...fx(5)} style={{ textShadow: '0 0 14px #FFF9F1, 0 0 6px #FFF9F1' }} className="mt-[1svh] max-w-[13.5rem] text-base leading-snug text-cocoa">{t.invite}</motion.p>
               <motion.div {...fx(6)} className="mt-auto">
-                <img src="/art/couple.webp" alt="" onError={(e) => (e.currentTarget.hidden = true)} className="fx-float h-[27svh] w-auto object-contain drop-shadow-xl" />
+                <img src="/art/couple.webp" alt="" onError={(e) => (e.currentTarget.hidden = true)} className="fx-float h-[24svh] w-auto object-contain drop-shadow-xl" />
               </motion.div>
             </>
           )}
