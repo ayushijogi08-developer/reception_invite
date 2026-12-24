@@ -9,9 +9,9 @@ const btn = 'shine relative block overflow-hidden rounded-full border border-gol
 
 function Section({ art, children, bare = false }: { art: string; children: ReactNode; bare?: boolean }) {
   return (
-    <section className={`relative flex h-[100svh] snap-start flex-col items-center overflow-hidden text-center ${bare ? '' : 'justify-center px-10 py-14'}`}>
-      <Art name={art} className="inset-0 h-full w-full object-cover" />
-      <motion.div {...rise} className={bare ? 'relative flex h-full w-full flex-col items-center px-6 pb-[9svh] pt-[13svh]' : 'relative flex w-full flex-col items-center'}>{children}</motion.div>
+    <section className={`relative flex h-[100svh] min-h-[100dvh] snap-start flex-col items-center overflow-hidden text-center ${bare ? '' : 'justify-center px-10 py-14'}`}>
+      <Art name={art} wide className="inset-0 h-full w-full object-cover" />
+      <motion.div {...rise} className={bare ? 'relative flex h-full w-full flex-col items-center px-6 pb-[9svh] pt-[13svh]' : 'relative flex w-full flex-col items-center lg:max-w-4xl'}>{children}</motion.div>
     </section>
   );
 }
@@ -57,17 +57,18 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
+      <img aria-hidden="true" src="/art/bg-soft.webp" alt="" className="pointer-events-none fixed inset-0 -z-10 hidden h-full w-full scale-110 object-cover opacity-70 blur-2xl lg:block" />
       <audio ref={audio} src="/audio/midnight-soiree.mp3" loop muted={muted} />
       <button onClick={() => setLang(lang === 'en' ? 'mr' : 'en')} className="fixed right-3 top-3 z-50 rounded-full border border-gold bg-ivory px-4 py-2 text-sm">{t.lang}</button>
       {open && <button aria-label="Mute" onClick={() => setMuted(!muted)} className="fixed bottom-3 right-3 z-50 h-11 w-11 rounded-full border border-gold bg-ivory text-xl">{muted ? '♪̸' : '♫'}</button>}
       {open && <Petals />}
 
       {!gone && (
-        <button onClick={start} disabled={open} className={`fixed inset-0 z-40 mx-auto max-w-[430px] transition-opacity duration-[1300ms] [perspective:1400px] ${open ? 'opacity-0 delay-[1800ms]' : ''}`}>
+        <button onClick={start} disabled={open} className={`fixed inset-y-0 left-0 right-0 z-40 mx-auto w-full transition-opacity duration-[1300ms] [perspective:1400px] ${open ? 'opacity-0 delay-[1800ms]' : ''}`}>
           {(['left', 'right'] as const).map((side) => (
             <motion.div key={side} animate={{ rotateY: open ? (side === 'left' ? -105 : 105) : 0 }} transition={{ duration: 2.6, ease: [0.65, 0, 0.35, 1] }}
               style={{ transformOrigin: side }} className={`door absolute inset-y-0 w-1/2 overflow-hidden ${side === 'left' ? 'left-0 border-r-4' : 'right-0 border-l-4'} border-gold`}>
-              <Art name="door-left" className={`inset-0 h-full w-full object-cover ${side === 'right' ? '-scale-x-100' : ''}`} />
+              <Art name="door-left" wide className={`inset-0 h-full w-full object-cover ${side === 'right' ? '-scale-x-100' : ''}`} />
             </motion.div>
           ))}
           <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
@@ -85,7 +86,7 @@ export default function App() {
         </button>
       )}
 
-      <main key={lang} className="mx-auto max-w-[430px] overflow-x-clip bg-gradient-to-b from-ivory via-blush/50 to-ivory shadow-[0_0_80px_rgba(122,46,69,0.25)]">
+      <main key={lang} className="mx-auto w-full overflow-x-clip bg-ivory shadow-[0_0_80px_rgba(122,46,69,0.3)]">
         <Section art="bg-hero" bare>
           {shown && (
             <>
@@ -109,7 +110,7 @@ export default function App() {
             <motion.span key={i} initial={{ x: 0, y: 0, opacity: 1 }} animate={{ x: Math.cos(i) * (90 + i * 4), y: Math.sin(i) * (90 + i * 4), opacity: 0, rotate: 300 }} transition={{ duration: 1.8 }}
               className="absolute left-1/2 top-1/2 h-3 w-2 rounded-full bg-rose" />
           ))}</AnimatePresence>
-          <div className="mt-5 grid w-full grid-cols-4 gap-2">
+          <div className="mt-5 grid w-full grid-cols-4 gap-2 lg:max-w-md">
             {count.map((v, i) => (
               <div key={i} className="rounded-xl border border-gold/50 bg-white py-2">
                 <motion.p key={v} initial={{ y: -10, opacity: 0 }} animate={{ y: 0, opacity: 1 }} className="font-head text-2xl text-plum">{v}</motion.p>
@@ -138,9 +139,9 @@ export default function App() {
         <Section art="bg-soft">
           <Title>{t.moments}</Title>
           <div onScroll={(e) => setSlide(Math.round(e.currentTarget.scrollLeft / (e.currentTarget.clientWidth * 0.78)))}
-            className="flex w-full snap-x snap-mandatory gap-4 overflow-x-auto overflow-y-hidden px-[11%] pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            className="flex w-full snap-x snap-mandatory gap-4 overflow-x-auto overflow-y-hidden px-[11%] pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:grid lg:grid-cols-3 lg:overflow-visible lg:px-0">
             {PHOTOS.map((p, i) => (
-              <motion.figure key={p} {...rise} className="w-[78%] shrink-0 snap-center">
+              <motion.figure key={p} {...rise} className="w-[78%] shrink-0 snap-center lg:w-full">
                 <div className="relative h-[40svh] overflow-hidden rounded-t-full border-4 border-double border-gold bg-blush">
                   <span className="gold absolute inset-x-0 top-1/3 font-script text-5xl">{monogram}</span>
                   <img src={`/photos/${p}.webp`} alt={t.captions[i]![0]} onError={(e) => (e.currentTarget.hidden = true)} className="relative h-full w-full object-cover" />
@@ -152,10 +153,10 @@ export default function App() {
               </motion.figure>
             ))}
           </div>
-          <div className="mt-3 flex items-center gap-2" aria-hidden="true">
+          <div className="mt-3 flex items-center gap-2 lg:hidden" aria-hidden="true">
             {PHOTOS.map((p, i) => <span key={p} className={`h-2 rounded-full bg-gold transition-all duration-500 ${i === slide ? 'w-6' : 'w-2 opacity-40'}`} />)}
           </div>
-          <motion.p animate={{ x: [0, 8, 0] }} transition={{ repeat: Infinity, duration: 1.6 }} className="mt-2 font-head text-xs uppercase tracking-[0.3em] text-plum">{t.swipe} →</motion.p>
+          <motion.p animate={{ x: [0, 8, 0] }} transition={{ repeat: Infinity, duration: 1.6 }} className="mt-2 font-head text-xs uppercase tracking-[0.3em] text-plum lg:hidden">{t.swipe} →</motion.p>
         </Section>
 
         <Section art="bg-hero">
@@ -173,15 +174,15 @@ export default function App() {
           <div className="flex max-w-[15rem] flex-col items-center" style={{ textShadow: '0 0 14px #FFF9F1, 0 0 6px #FFF9F1' }}>
             <Title>{t.thanks}</Title>
             <p className="text-xl font-semibold leading-snug">{t.closing}</p>
-            <div className="my-[2.5svh] flex w-full items-center gap-2" aria-hidden="true">
+            <div className="my-[1.5svh] flex w-full items-center gap-2" aria-hidden="true">
               <span className="h-px flex-1 bg-gold" />
               <span className="h-2 w-2 rotate-45 border border-gold bg-ivory" />
               <span className="h-px flex-1 bg-gold" />
             </div>
-            <p className="gold font-script text-[min(14vw,6.3svh)] leading-[1.2]">{t.groom}</p>
+            <p className="gold font-script text-[min(14vw,5.4svh)] leading-[1.2]">{t.groom}</p>
             <p className="font-script text-2xl leading-none text-rose">&amp;</p>
-            <p className="gold font-script text-[min(14vw,6.3svh)] leading-[1.2]">{t.bride}</p>
-            <p className="mt-[2svh] font-head text-xs uppercase tracking-[0.3em] text-plum">{t.date}</p>
+            <p className="gold font-script text-[min(14vw,5.4svh)] leading-[1.2]">{t.bride}</p>
+            <p className="mt-[1svh] font-head text-xs uppercase tracking-[0.3em] text-plum">{t.date}</p>
           </div>
         </Section>
       </main>

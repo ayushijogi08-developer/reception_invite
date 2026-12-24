@@ -2,9 +2,16 @@ import { motion } from 'framer-motion';
 import { useState } from 'react';
 
 /** Optional artwork: shows public/art/<name>.webp when present, otherwise nothing. */
-export function Art({ name, className }: { name: string; className: string }) {
+export function Art({ name, className, wide = false }: { name: string; className: string; wide?: boolean }) {
   const [ok, setOk] = useState(true);
-  return ok ? <img src={`/art/${name}.webp`} alt="" onError={() => setOk(false)} className={`pointer-events-none absolute ${className}`} /> : null;
+  const [okWide, setOkWide] = useState(true);
+  if (!ok) return null;
+  return (
+    <>
+      <img src={`/art/${name}.webp`} alt="" onError={() => setOk(false)} className={`pointer-events-none absolute ${className} ${wide && okWide ? 'lg:hidden' : ''}`} />
+      {wide && okWide && <img src={`/art/${name}-wide.${name === 'door-left' ? 'webp' : 'png'}`} alt="" onError={() => setOkWide(false)} className={`pointer-events-none absolute hidden lg:block ${className}`} />}
+    </>
+  );
 }
 
 function Flower({ x, y, s, c, d }: { x: number; y: number; s: number; c: string; d: number }) {
