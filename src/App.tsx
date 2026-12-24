@@ -9,7 +9,7 @@ const btn = 'shine relative block overflow-hidden rounded-full border border-gol
 
 function Section({ art, children, bare = false }: { art: string; children: ReactNode; bare?: boolean }) {
   return (
-    <section className={`relative flex h-[100svh] min-h-[100dvh] snap-start flex-col items-center overflow-hidden text-center ${bare ? '' : 'justify-center px-10 py-14'}`}>
+    <section className={`relative flex h-[100svh] snap-start flex-col items-center overflow-hidden text-center ${bare ? '' : 'justify-center px-10 py-14'}`}>
       <Art name={art} wide className="inset-0 h-full w-full object-cover" />
       <motion.div {...rise} className={bare ? 'relative flex h-full w-full flex-col items-center px-6 pb-[9svh] pt-[13svh]' : 'relative flex w-full flex-col items-center lg:max-w-4xl'}>{children}</motion.div>
     </section>
@@ -57,7 +57,6 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <img aria-hidden="true" src="/art/bg-soft.webp" alt="" className="pointer-events-none fixed inset-0 -z-10 hidden h-full w-full scale-110 object-cover opacity-70 blur-2xl lg:block" />
       <audio ref={audio} src="/audio/midnight-soiree.mp3" loop muted={muted} />
       <button onClick={() => setLang(lang === 'en' ? 'mr' : 'en')} className="fixed right-3 top-3 z-50 rounded-full border border-gold bg-ivory px-4 py-2 text-sm">{t.lang}</button>
       {open && <button aria-label="Mute" onClick={() => setMuted(!muted)} className="fixed bottom-3 right-3 z-50 h-11 w-11 rounded-full border border-gold bg-ivory text-xl">{muted ? '♪̸' : '♫'}</button>}
